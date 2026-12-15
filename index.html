@@ -7,41 +7,38 @@
   <meta name="apple-mobile-web-app-title" content="滑雪休息官" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="theme-color" content="#ffffff" />
-  <title>滑雪休息官 — Ski CBO · 日本雪場休息日指南</title>
+  <title>滑雪休息官 — 日本雪場休息日指南</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="./css/app.css" />
+  <link rel="stylesheet" href="./css/app.css?v=20261215a" />
 </head>
 <body>
   <div id="app" class="app-shell">
-    <!-- 頂部浮動搜尋與篩選列 (Platinumaps 風格) -->
+    <!-- 頂部浮動搜尋與篩選列 -->
     <header class="top-bar">
       <div class="top-row">
-        <div class="brand">
-          <span class="brand-badge">☕</span>
-          <div class="brand-text">
-            <h1>滑雪休息官</h1>
-            <span class="brand-sub">日本雪場休息日指南</span>
+        <div class="top-row-main">
+          <div class="brand">
+            <span class="brand-badge">☕</span>
+            <div class="brand-text">
+              <h1>滑雪休息官</h1>
+              <span class="brand-sub">日本雪場休息日指南</span>
+            </div>
           </div>
-        </div>
 
-        <button id="resortPickerBtn" class="resort-btn" type="button" aria-label="選擇滑雪場">
-          <span class="resort-btn-pin">⛷️</span>
-          <span id="resortPickerLabel" class="resort-btn-name">二世古 Niseko United</span>
-          <span class="resort-btn-base" id="resortPickerBase">俱知安周邊</span>
-          <span class="resort-btn-arrow">▾</span>
-        </button>
+          <button id="resortPickerBtn" class="resort-btn" type="button" aria-label="選擇滑雪場">
+            <span class="resort-btn-pin">⛷️</span>
+            <span id="resortPickerLabel" class="resort-btn-name">二世古 Niseko United</span>
+            <span class="resort-btn-base" id="resortPickerBase">俱知安周邊</span>
+            <span class="resort-btn-arrow">▾</span>
+          </button>
+        </div>
 
         <div class="search-box">
           <span class="search-icon">🔍</span>
           <input id="searchInput" type="search" placeholder="搜尋餐廳、溫泉、景點、超市、雪具店…" autocomplete="off" />
           <button id="clearSearchBtn" class="clear-btn" type="button" title="清除搜尋" hidden>✕</button>
-        </div>
-
-        <div class="radius-seg" role="group" aria-label="車程範圍">
-          <button class="radius-btn" data-km="8" type="button">10 分鐘內</button>
-          <button class="radius-btn active" data-km="12" type="button">15 分鐘內</button>
         </div>
       </div>
 
@@ -67,21 +64,24 @@
       </div>
     </header>
 
-    <!-- 主內容區：左側列表（手機為底部抽屜） + 全版地圖 -->
+    <!-- 主內容區：左側列表（手機為可收起底部抽屜） + 全版地圖 -->
     <main class="workspace">
       <aside id="listPanel" class="list-panel">
         <div class="sheet-handle" id="sheetHandle" title="展開或收起列表">
           <span class="handle-bar"></span>
         </div>
         <div class="panel-header">
-          <div>
+          <div class="panel-title-wrap">
             <h2 id="panelTitle">二世古周邊推薦</h2>
-            <p id="panelSub" class="panel-sub">車程 15 分鐘內（含俱知安）</p>
+            <p id="panelSub" class="panel-sub">車程約 15 分鐘內（含俱知安）</p>
           </div>
-          <label class="curated-toggle">
-            <input type="checkbox" id="curatedOnlyToggle" />
-            <span>只看精選</span>
-          </label>
+          <div class="panel-header-actions">
+            <label class="curated-toggle">
+              <input type="checkbox" id="curatedOnlyToggle" />
+              <span>只看精選</span>
+            </label>
+            <button id="toggleSheetBtn" class="sheet-toggle-btn" type="button">⌄ 收起</button>
+          </div>
         </div>
         <div id="poiList" class="poi-list">
           <div class="loading-state">正在載入周邊推薦地點…</div>
@@ -116,7 +116,7 @@
   </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./js/resorts.js"></script>
-  <script src="./js/app.js"></script>
+  <script src="./js/resorts.js?v=20261215a"></script>
+  <script src="./js/app.js?v=20261215a"></script>
 </body>
 </html>

@@ -68,6 +68,14 @@ button, a, input {
   flex-wrap: wrap;
 }
 
+.top-row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
 .brand {
   display: flex;
   align-items: center;
@@ -290,6 +298,10 @@ button, a, input {
   gap: 8px;
 }
 
+.panel-title-wrap {
+  min-width: 0;
+}
+
 .panel-header h2 {
   font-size: 0.95rem;
   font-weight: 700;
@@ -299,6 +311,26 @@ button, a, input {
   font-size: 0.76rem;
   color: var(--muted);
   margin-top: 2px;
+}
+
+.panel-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sheet-toggle-btn {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .curated-toggle {
@@ -739,7 +771,7 @@ button, a, input {
   line-height: 1.5;
 }
 
-/* 手機版：地圖為主 + 底部抽屜（修正 Mobile Safari 排版與自動縮放） */
+/* 手機版：地圖為主 + 可收起底部抽屜（修正 Mobile Safari 排版與自動縮放） */
 @media (max-width: 820px) {
   .top-bar {
     padding: max(8px, env(safe-area-inset-top)) 10px 6px;
@@ -747,18 +779,29 @@ button, a, input {
   }
 
   .top-row {
+    flex-direction: column;
+    align-items: stretch;
     gap: 6px;
   }
 
+  .top-row-main {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
   .brand-badge {
-    width: 30px;
-    height: 30px;
-    font-size: 1rem;
+    width: 28px;
+    height: 28px;
+    font-size: 0.95rem;
     border-radius: 8px;
   }
 
   .brand-text h1 {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
   }
 
   .brand-sub {
@@ -766,10 +809,10 @@ button, a, input {
   }
 
   .resort-btn {
-    flex: 1 1 52%;
+    flex: 1;
     min-width: 0;
     padding: 6px 10px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
   }
 
   .resort-btn-name {
@@ -783,8 +826,7 @@ button, a, input {
   }
 
   .search-box {
-    order: 3;
-    flex: 1 1 55%;
+    width: 100%;
     min-width: 0;
     max-width: none;
   }
@@ -793,19 +835,7 @@ button, a, input {
   .search-box input,
   .modal-search-wrap input {
     font-size: 16px;
-    padding: 6px 28px 6px 30px;
-  }
-
-  .radius-seg {
-    order: 4;
-    margin-left: 0;
-    flex-shrink: 0;
-  }
-
-  .radius-btn {
-    padding: 5px 8px;
-    font-size: 0.74rem;
-    white-space: nowrap;
+    padding: 5px 28px 5px 30px;
   }
 
   .workspace {
@@ -815,7 +845,7 @@ button, a, input {
 
   .map-wrap {
     flex: 1;
-    min-height: 120px;
+    min-height: 160px;
     height: auto;
   }
 
@@ -829,25 +859,39 @@ button, a, input {
     font-size: 0.75rem;
   }
 
+  .sheet-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+  }
+
   .list-panel {
     width: 100%;
-    height: 40dvh;
-    min-height: 180px;
+    height: 34dvh;
+    min-height: 160px;
     border-right: none;
     border-top: 1px solid var(--border);
     border-top-left-radius: 18px;
     border-top-right-radius: 18px;
     box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.1);
-    transition: height 0.22s ease;
+    transition: height 0.2s ease;
   }
 
   .list-panel.collapsed {
-    height: 84px;
-    min-height: 84px;
+    height: auto;
+    min-height: 0;
+  }
+
+  .list-panel.collapsed .poi-list {
+    display: none;
+  }
+
+  .list-panel.collapsed .panel-header {
+    padding: 8px 14px max(10px, env(safe-area-inset-bottom));
+    border-bottom: none;
   }
 
   .list-panel.expanded {
-    height: 70dvh;
+    height: 68dvh;
   }
 
   .sheet-handle {

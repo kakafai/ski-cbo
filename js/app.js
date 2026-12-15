@@ -496,17 +496,6 @@
       applyFilters();
     });
 
-    document.querySelectorAll('.radius-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.radius-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.radiusKm = Number(btn.dataset.km) || 22;
-        updateResortHeader();
-        applyFilters();
-        fitResortView();
-      });
-    });
-
     el.categoryRow.querySelectorAll('.cat-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         el.categoryRow.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
@@ -548,18 +537,20 @@
       );
     });
 
-    // 手機底部抽屜切換
-    el.sheetHandle.addEventListener('click', () => {
-      if (el.listPanel.classList.contains('expanded')) {
-        el.listPanel.classList.remove('expanded');
-        el.listPanel.classList.add('collapsed');
-      } else if (el.listPanel.classList.contains('collapsed')) {
-        el.listPanel.classList.remove('collapsed');
-      } else {
-        el.listPanel.classList.add('expanded');
+    const toggleSheetBtn = document.getElementById('toggleSheetBtn');
+    const toggleSheet = () => {
+      const isCollapsed = el.listPanel.classList.toggle('collapsed');
+      el.listPanel.classList.remove('expanded');
+      if (toggleSheetBtn) {
+        toggleSheetBtn.textContent = isCollapsed ? '⌃ 展開' : '⌄ 收起';
       }
-      setTimeout(() => map.invalidateSize(), 250);
-    });
+      setTimeout(() => map.invalidateSize(), 220);
+    };
+
+    el.sheetHandle.addEventListener('click', toggleSheet);
+    if (toggleSheetBtn) {
+      toggleSheetBtn.addEventListener('click', toggleSheet);
+    }
   }
 
   async function loadData() {
