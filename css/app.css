@@ -353,9 +353,11 @@ button, a, input {
 
 .poi-list {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   padding: 10px 12px max(24px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
@@ -868,12 +870,17 @@ button, a, input {
     width: 100%;
     height: 34dvh;
     min-height: 160px;
+    overflow: hidden;
     border-right: none;
     border-top: 1px solid var(--border);
     border-top-left-radius: 18px;
     border-top-right-radius: 18px;
     box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.1);
     transition: height 0.2s ease;
+  }
+
+  .list-panel.dragging {
+    transition: none;
   }
 
   .list-panel.collapsed {
@@ -891,22 +898,27 @@ button, a, input {
   }
 
   .list-panel.expanded {
-    height: 68dvh;
+    height: 70dvh;
   }
 
   .sheet-handle {
     display: flex;
     justify-content: center;
-    padding: 8px 0 4px;
-    cursor: pointer;
+    padding: 10px 0 6px;
+    cursor: grab;
+    touch-action: none;
     background: var(--surface);
     border-top-left-radius: 18px;
     border-top-right-radius: 18px;
   }
 
+  .panel-header {
+    touch-action: none;
+  }
+
   .handle-bar {
-    width: 38px;
-    height: 4px;
+    width: 42px;
+    height: 5px;
     border-radius: 999px;
     background: #cbd5e1;
   }

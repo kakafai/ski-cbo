@@ -538,19 +538,115 @@
     });
 
     const toggleSheetBtn = document.getElementById('toggleSheetBtn');
-    const toggleSheet = () => {
-      const isCollapsed = el.listPanel.classList.toggle('collapsed');
-      el.listPanel.classList.remove('expanded');
-      if (toggleSheetBtn) {
-        toggleSheetBtn.textContent = isCollapsed ? '⌃ 展開' : '⌄ 收起';
+    const panelHeader = el.listPanel.querySelector('.panel-header');
+
+    const setSheetState = mode => {
+      el.listPanel.style.height = '';
+      el.listPanel.classList.remove('collapsed', 'expanded', 'dragging');
+      if (mode === 'collapsed') {
+        el.listPanel.classList.add('collapsed');
+        if (toggleSheetBtn) toggleSheetBtn.textContent = '⌃ 展開';
+      } else if (mode === 'expanded') {
+        el.listPanel.classList.add('expanded');
+        if (toggleSheetBtn) toggleSheetBtn.textContent = '⌄ 收起';
+      } else {
+        if (toggleSheetBtn) toggleSheetBtn.textContent = '⌄ 收起';
       }
       setTimeout(() => map.invalidateSize(), 220);
     };
 
-    el.sheetHandle.addEventListener('click', toggleSheet);
+    const toggleSheet = () => {
+      if (el.listPanel.classList.contains('collapsed')) {
+        setSheetState('default');
+      } else {
+        setSheetState('collapsed');
+      }
+    };
+
+    el.sheetHandle.addEventListener('click', () => {
+      if (el.listPanel.dataset.justDragged === '1') return;
+      if (el.listPanel.classList.contains('collapsed')) {
+        setSheetState('default');
+      } else if (el.listPanel.classList.contains('expanded')) {
+        setSheetState('default');
+      } else {
+        setSheetState('expanded');
+      }
+    });
+
     if (toggleSheetBtn) {
       toggleSheetBtn.addEventListener('click', toggleSheet);
     }
+
+    // 支援手機手勢上下拉動列表抽屜
+    let dragStartY = 0;
+    let dragStartH = 0;
+    let dragging = false;
+
+    const onDragStart = clientY => {
+      if (window.innerWidth > 820) return;
+      dragging = true;
+      dragStartY = clientY;
+      dragStartH = el.listPanel.getBoundingClientRect().height;
+      el.listPanel.classList.add('dragging');
+      el.listPanel.classList.remove('collapsed', 'expanded');
+    };
+
+    const onDragMove = clientY => {
+      if (!dragging) return;
+      const dy = dragStartY - clientY;
+      const maxH = window.innerHeight * 0.78;
+      const minH = 62;
+      const nextH = Math.max(minH, Math.min(maxH, dragStartH + dy));
+      el.listPanel.style.height = `${nextH}px`;
+    };
+
+    const onDragEnd = clientY => {
+      if (!dragging) return;
+      dragging = false;
+      const dy = dragStartY - clientY;
+      const finalH = el.listPanel.getBoundingClientRect().height;
+      const vh = window.innerHeight;
+
+      if (Math.abs(dy) > 8) {
+        el.listPanel.dataset.justDragged = '1';
+        setTimeout(() => delete el.listPanel.dataset.justDragged, 120);
+      }
+
+      if (finalH < vh * 0.2 || (dy < -60 && finalH < vh * 0.42)) {
+        setSheetState('collapsed');
+      } else if (finalH > vh * 0.48 || dy > 60) {
+        setSheetState('expanded');
+      } else {
+        setSheetState('default');
+      }
+    };
+
+    [el.sheetHandle, panelHeader].forEach(target => {
+      if (!target) return;
+      target.addEventListener(
+        'touchstart',
+        e => {
+          if (e.target.closest('button, label, input')) return;
+          if (e.touches.length === 1) onDragStart(e.touches[0].clientY);
+        },
+        { passive: true }
+      );
+      target.addEventListener(
+        'touchmove',
+        e => {
+          if (!dragging) return;
+          e.preventDefault();
+          if (e.touches.length === 1) onDragMove(e.touches[0].clientY);
+        },
+        { passive: false }
+      );
+      target.addEventListener('touchend', e => {
+        if (!dragging) return;
+        const y = e.changedTouches[0] ? e.changedTouches[0].clientY : dragStartY;
+        onDragEnd(y);
+      });
+    });
   }
 
   async function loadData() {
