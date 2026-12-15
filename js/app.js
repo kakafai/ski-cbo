@@ -574,6 +574,7 @@
       updateResortHeader();
       applyFilters();
       fitResortView();
+      setTimeout(() => map.invalidateSize(), 150);
     } catch (err) {
       el.poiList.innerHTML = `<div class="empty-state">載入資料失敗，請重新整理頁面。</div>`;
     }
