@@ -409,6 +409,23 @@ html, body {
   margin-top: 6px;
 }
 
+.poi-rec-box {
+  margin-top: 7px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.78rem;
+  color: #9a3412;
+}
+
+.poi-rec-box strong {
+  font-weight: 700;
+}
+
 .poi-meta {
   display: flex;
   flex-wrap: wrap;

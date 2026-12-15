@@ -51,7 +51,7 @@
   const state = {
     resortId: localStorage.getItem('ski_cbo_resort') || 'niseko',
     category: 'all',
-    radiusKm: 22,
+    radiusKm: 12,
     query: '',
     curatedOnly: false,
     allPois: [],
@@ -149,10 +149,6 @@
     return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=driving`;
   }
 
-  function appleMapsUrl(lat, lon) {
-    return `https://maps.apple.com/?daddr=${lat},${lon}&dirflg=d`;
-  }
-
   function initMap() {
     const resort = getResort();
     map = L.map('map', {
@@ -175,7 +171,7 @@
     el.resortPickerLabel.textContent = r.name;
     el.resortPickerBase.textContent = `${r.base}周邊`;
     el.panelTitle.textContent = `${r.name.split(' ')[0]}周邊推薦`;
-    const mins = state.radiusKm <= 12 ? 15 : 30;
+    const mins = state.radiusKm <= 8 ? 10 : 15;
     el.panelSub.textContent = `車程約 ${mins} 分鐘內（含${r.base}）`;
   }
 
@@ -291,6 +287,14 @@
         popupAnchor: [0, -14]
       });
 
+      const recHtml =
+        poi.recommendedDish || poi.priceRange
+          ? `<div class="poi-rec-box">
+              ${poi.recommendedDish ? `<div>🍽️ <strong>必食推介：</strong>${esc(poi.recommendedDish)}</div>` : ''}
+              ${poi.priceRange ? `<div>💴 <strong>價位：</strong>${esc(poi.priceRange)}</div>` : ''}
+            </div>`
+          : '';
+
       const popupHtml = `
         <div class="popup-box">
           <div class="poi-badges">
@@ -299,9 +303,9 @@
           </div>
           <h4>${esc(poi.name)}</h4>
           <p>${poi.note ? esc(poi.note) : `${esc(poi.area || r.base)} · 距離雪場約 ${poi.distKm.toFixed(1)} km（車程約 ${poi.driveMin} 分鐘）`}</p>
+          ${recHtml}
           <div class="poi-actions">
-            <a class="nav-btn gmap" href="${googleMapsUrl(poi.lat, poi.lon)}" target="_blank" rel="noopener">Google 導航</a>
-            <a class="nav-btn amap" href="${appleMapsUrl(poi.lat, poi.lon)}" target="_blank" rel="noopener">Apple 導航</a>
+            <a class="nav-btn gmap" href="${googleMapsUrl(poi.lat, poi.lon)}" target="_blank" rel="noopener">📍 Google 地圖導航</a>
           </div>
         </div>
       `;
@@ -324,7 +328,7 @@
     const r = getResort();
     const centerLat = (r.lat + (r.baseLat || r.lat)) / 2;
     const centerLon = (r.lon + (r.baseLon || r.lon)) / 2;
-    const zoom = state.radiusKm <= 12 ? 12 : 11;
+    const zoom = state.radiusKm <= 8 ? 13 : 12;
     map.setView([centerLat, centerLon], zoom, { animate: true });
   }
 
@@ -345,7 +349,7 @@
       el.poiList.innerHTML = `
         <div class="empty-state">
           找不到符合條件的地點 ❄️<br/>
-          試試放寬至「30 分鐘內」或切換其他分類。
+          試試放寬至「15 分鐘內」或切換其他分類。
         </div>`;
       return;
     }
@@ -357,6 +361,13 @@
         const isCurated = poi.source === 'curated';
         const cuisine = formatCuisine(poi.cuisine);
         const subName = poi.nameJa && poi.nameJa !== poi.name ? poi.nameJa : '';
+        const recHtml =
+          poi.recommendedDish || poi.priceRange
+            ? `<div class="poi-rec-box">
+                ${poi.recommendedDish ? `<div>🍽️ <strong>必食推介：</strong>${esc(poi.recommendedDish)}</div>` : ''}
+                ${poi.priceRange ? `<div>💴 <strong>價位：</strong>${esc(poi.priceRange)}</div>` : ''}
+              </div>`
+            : '';
 
         return `
           <article class="poi-card ${state.selectedPoiId === poi.id ? 'selected' : ''}" data-id="${esc(poi.id)}">
@@ -370,14 +381,14 @@
             <h3 class="poi-title">${esc(poi.name)}</h3>
             ${subName ? `<div class="poi-subname">${esc(subName)}</div>` : ''}
             ${poi.note ? `<p class="poi-note">${esc(poi.note)}</p>` : ''}
+            ${recHtml}
             <div class="poi-meta">
               ${cuisine ? `<span>🍽️ ${esc(cuisine)}</span>` : ''}
               ${poi.hours ? `<span>🕒 ${esc(formatHours(poi.hours))}</span>` : ''}
               ${poi.area ? `<span>📍 ${esc(poi.area)}</span>` : ''}
             </div>
             <div class="poi-actions">
-              <a class="nav-btn gmap" href="${googleMapsUrl(poi.lat, poi.lon)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Google 地圖導航</a>
-              <a class="nav-btn amap" href="${appleMapsUrl(poi.lat, poi.lon)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Apple 地圖導航</a>
+              <a class="nav-btn gmap" href="${googleMapsUrl(poi.lat, poi.lon)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 Google 地圖導航</a>
             </div>
           </article>
         `;
