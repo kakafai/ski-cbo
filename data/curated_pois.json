@@ -30,6 +30,96 @@
     "source": "curated"
   },
   {
+    "id": "curated/niseko-rakuichi-soba",
+    "name": "Rakuichi Soba（樂一蕎麥麵）",
+    "nameJa": "手打蕎麦 楽一",
+    "category": "restaurant",
+    "lat": 42.8235,
+    "lon": 140.6334,
+    "area": "二世古安努普利附近",
+    "badge": "米芝蓮推薦手打蕎麥",
+    "recommendedDish": "鴨肉湯蕎麥麵、時令野菜天婦羅蕎麥",
+    "priceRange": "¥2,000–¥4,500",
+    "note": "二世古最傳奇的手打蕎麥麵小木屋，得十幾個位，午市早到較易入座。",
+    "hours": "12:00-14:00, 19:00-21:00（週二至四休息）",
+    "source": "curated"
+  },
+  {
+    "id": "curated/niseko-tozanken-ramen",
+    "name": "登山軒拉麵（Tozanken Ramen）",
+    "nameJa": "登山軒ラーメン",
+    "category": "restaurant",
+    "lat": 42.8598,
+    "lon": 140.7032,
+    "area": "比羅夫十字街",
+    "badge": "比羅夫排隊拉麵",
+    "recommendedDish": "炙燒味噌拉麵、辛味噌叉燒拉麵",
+    "priceRange": "¥1,300–¥2,000",
+    "note": "比羅夫中心區最經典拉麵店，濃郁味噌湯底配粗捲麵極之暖身。",
+    "hours": "11:00-15:00, 17:00-21:00（週三休息）",
+    "source": "curated"
+  },
+  {
+    "id": "curated/niseko-ezo-seafoods",
+    "name": "Ezo Seafoods FRESH",
+    "nameJa": "蝦夷シーフード",
+    "category": "restaurant",
+    "lat": 42.8581,
+    "lon": 140.7048,
+    "area": "比羅夫",
+    "badge": "二世古必吃海鮮居酒屋",
+    "recommendedDish": "帝王蟹腳、厚岸生蠔、北海道海膽刺身",
+    "priceRange": "¥6,000–¥12,000",
+    "note": "比羅夫最難訂位的海鮮名店之一，海鮮新鮮度滿分，適合休息日慶功。",
+    "hours": "17:00-20:00（週一休息）",
+    "source": "curated"
+  },
+  {
+    "id": "curated/niseko-yoteimaru",
+    "name": "迴轉壽司 羊蹄丸（俱知安）",
+    "nameJa": "回転寿司 羊蹄丸",
+    "category": "restaurant",
+    "lat": 42.9041,
+    "lon": 140.7462,
+    "area": "俱知安",
+    "badge": "高 CP 值迴轉壽司",
+    "recommendedDish": "炙燒三文魚、北海道帆立貝、甜蝦握壽司",
+    "priceRange": "¥1,500–¥3,000",
+    "note": "俱知安唯一人氣迴轉壽司店，食材新鮮價錢實惠，唔使去比羅夫捱貴租。",
+    "hours": "11:00-21:00",
+    "source": "curated"
+  },
+  {
+    "id": "curated/kutchan-taishin-ramen",
+    "name": "札幌拉麵 大心（二世古・俱知安）",
+    "nameJa": "らーめん大心 ニセコ店",
+    "category": "restaurant",
+    "lat": 42.9035,
+    "lon": 140.7445,
+    "area": "俱知安",
+    "badge": "札幌味噌拉麵名店",
+    "recommendedDish": "招牌味噌拉麵、牛油粟米拉麵、煎餃子",
+    "priceRange": "¥1,100–¥1,700",
+    "note": "札幌老字號拉麵分店，炒香芽菜配濃厚味噌湯底，停車方便。",
+    "hours": "11:00-15:00, 17:00-20:30",
+    "source": "curated"
+  },
+  {
+    "id": "curated/kutchan-daijinmon",
+    "name": "炭火燒肉 大仁門（俱知安）",
+    "nameJa": "焼肉 大仁門 倶知安店",
+    "category": "restaurant",
+    "lat": 42.9019,
+    "lon": 140.7491,
+    "area": "俱知安",
+    "badge": "40年老字號燒肉",
+    "recommendedDish": "北海道和牛カルビ、上等牛舌、石鍋拌飯",
+    "priceRange": "¥3,500–¥6,000",
+    "note": "創業超過 40 年的北海道炭火燒肉名店，俱知安店座位寬敞。",
+    "hours": "17:00-22:00",
+    "source": "curated"
+  },
+  {
     "id": "curated/kutchan-abude-ramen",
     "name": "Abude Ramen（俱知安）",
     "nameJa": "阿武茶 ラーメン",
@@ -72,6 +162,21 @@
     "priceRange": "¥900–¥1,600",
     "note": "俱知安站附近深受港台雪友喜愛的輕食店，滑到掛住亞洲熱食必來。",
     "hours": "11:30-21:00",
+    "source": "curated"
+  },
+  {
+    "id": "curated/kutchan-sprout-cafe",
+    "name": "SPROUT 精品咖啡（俱知安車站前）",
+    "nameJa": "スプラウト 倶知安",
+    "category": "restaurant",
+    "lat": 42.9013,
+    "lon": 140.7453,
+    "area": "俱知安車站前",
+    "badge": "自家烘焙咖啡・輕食",
+    "recommendedDish": "手沖單品咖啡、Flat White、自家製香蕉蛋糕",
+    "priceRange": "¥600–¥1,400",
+    "note": "俱知安最文青的精品咖啡館兼戶外選物店，休息日朝早飲杯靚啡一流。",
+    "hours": "08:00-18:00",
     "source": "curated"
   },
   {
@@ -166,6 +271,36 @@
     "source": "curated"
   },
   {
+    "id": "curated/rusutsu-kakashi",
+    "name": "居酒屋 かかし（Kakashi 留壽都）",
+    "nameJa": "居酒屋 かかし",
+    "category": "restaurant",
+    "lat": 42.7484,
+    "lon": 140.9001,
+    "area": "留壽都",
+    "badge": "留壽都人氣居酒屋",
+    "recommendedDish": "北海道毛蟹、成吉思汗烤肉、帆立貝牛油燒",
+    "priceRange": "¥3,000–¥5,500",
+    "note": "留壽都晚餐熱門日式居酒屋，海鮮與北海道鄉土料理水準高。",
+    "hours": "17:00-22:30",
+    "source": "curated"
+  },
+  {
+    "id": "curated/rusutsu-cowboy",
+    "name": "Rodeo Drive / 留壽都羊蹄豚餐廳",
+    "nameJa": "ルスツ 羊蹄ぶた",
+    "category": "restaurant",
+    "lat": 42.7438,
+    "lon": 140.8885,
+    "area": "留壽都村",
+    "badge": "當地名物炸豬扒",
+    "recommendedDish": "留壽都高原羊蹄豚吉列豬扒定食",
+    "priceRange": "¥1,600–¥2,400",
+    "note": "留壽都當地品牌豬肉「羊蹄豚」肉質甘甜多汁，休息日午餐好選擇。",
+    "hours": "11:30-14:30, 17:30-20:30",
+    "source": "curated"
+  },
+  {
     "id": "curated/rusutsu-michi-no-eki",
     "name": "道之驛 230 留壽都",
     "nameJa": "道の駅 230ルスツ",
@@ -222,6 +357,21 @@
     "source": "curated"
   },
   {
+    "id": "curated/otaru-letao",
+    "name": "LeTAO 本店（小樽洋菓子舗）",
+    "nameJa": "ルタオ 本店",
+    "category": "restaurant",
+    "lat": 43.1923,
+    "lon": 141.0073,
+    "area": "小樽堺町通",
+    "badge": "必食雙層芝士蛋糕",
+    "recommendedDish": "原味雙層芝士蛋糕、紅茶朱古力、北海道牛奶雪糕",
+    "priceRange": "¥800–¥1,800",
+    "note": "二樓設有景觀咖啡廳，行完小樽運河上去食件即切芝士蛋糕兼飲紅茶。",
+    "hours": "09:00-18:00",
+    "source": "curated"
+  },
+  {
     "id": "curated/otaru-aeon",
     "name": "AEON 小樽店（Wing Bay Otaru）",
     "nameJa": "イオン 小樽店",
@@ -261,6 +411,21 @@
     "source": "curated"
   },
   {
+    "id": "curated/sapporo-jozankei-j-glacee",
+    "name": "J・glacée（定山溪蘋果批專門店）",
+    "nameJa": "J・glacée 定山渓",
+    "category": "restaurant",
+    "lat": 42.9669,
+    "lon": 141.1649,
+    "area": "定山溪溫泉街",
+    "badge": "IG 打卡溫泉甜品",
+    "recommendedDish": "溫熱脆皮蘋果批配北海道軟雪糕",
+    "priceRange": "¥600–¥1,200",
+    "note": "定山溪「ぬくもりの宿 ふる川」旁超人氣甜品屋，浸完溫泉食蘋果批一流。",
+    "hours": "09:30-16:30",
+    "source": "curated"
+  },
+  {
     "id": "curated/sapporo-ishii-sports",
     "name": "石井體育 札幌店（ヨドバシ內）",
     "nameJa": "石井スポーツ ヨドバシさっぽろ店",
@@ -286,6 +451,36 @@
     "priceRange": "¥1,400–¥2,000",
     "note": "札幌湯咖哩排隊名店，炭燒雞肉配脆炸北海道蔬菜極出色。",
     "hours": "11:30-21:30",
+    "source": "curated"
+  },
+  {
+    "id": "curated/sapporo-nemuro-hanamaru",
+    "name": "根室花丸迴轉壽司（札幌 JR Tower）",
+    "nameJa": "回転寿司 根室花まる JRタワーステラプレイス店",
+    "category": "restaurant",
+    "lat": 43.0681,
+    "lon": 141.3519,
+    "area": "札幌車站",
+    "badge": "北海道第一人氣壽司",
+    "recommendedDish": "兩層厚切帆立貝、紅鮭筋子、炙燒比目魚邊",
+    "priceRange": "¥2,500–¥4,500",
+    "note": "盤溪或手稻休息日落札幌必排壽司名店，建議先拎籌再去逛街。",
+    "hours": "11:00-22:00",
+    "source": "curated"
+  },
+  {
+    "id": "curated/sapporo-daruma",
+    "name": "成吉思汗 達磨 本店（だるま）",
+    "nameJa": "成吉思汗 だるま 本店",
+    "category": "restaurant",
+    "lat": 43.0542,
+    "lon": 141.3522,
+    "area": "札幌薄野",
+    "badge": "70年傳奇烤羊肉",
+    "recommendedDish": "成吉思汗烤羊肉、特選上肉、珍味泡菜",
+    "priceRange": "¥2,500–¥4,000",
+    "note": "札幌最具代表性的炭火成吉思汗老店，秘製沾醬一試難忘。",
+    "hours": "17:00-23:00",
     "source": "curated"
   },
   {
@@ -349,6 +544,36 @@
     "source": "curated"
   },
   {
+    "id": "curated/furano-tomikawa",
+    "name": "富川製麵所（JR 富良野店）",
+    "nameJa": "富川製麺所",
+    "category": "restaurant",
+    "lat": 43.3461,
+    "lon": 142.3912,
+    "area": "富良野車站旁",
+    "badge": "米芝蓮指南推薦拉麵",
+    "recommendedDish": "石臼磨全粒粉味噌拉麵、濃厚魚介沾麵",
+    "priceRange": "¥1,000–¥1,600",
+    "note": "選用北海道產小麥自家製麵，獲米芝蓮指南推薦的富良野人氣拉麵。",
+    "hours": "11:00-15:00, 17:00-20:00",
+    "source": "curated"
+  },
+  {
+    "id": "curated/furano-delice",
+    "name": "Furano Delice（富良野菓子工房）",
+    "nameJa": "フラノデリス",
+    "category": "restaurant",
+    "lat": 43.3292,
+    "lon": 142.3741,
+    "area": "富良野山坡區",
+    "badge": "富良野第一甜品店",
+    "recommendedDish": "牛乳布丁、雙層芝士蛋糕（ドゥーブルフロマージュ）",
+    "priceRange": "¥600–¥1,400",
+    "note": "坐擁富良野盆地雪景的山坡甜品店，招牌玻璃瓶牛乳布丁入口即化。",
+    "hours": "10:00-18:00（週二三休息）",
+    "source": "curated"
+  },
+  {
     "id": "curated/furano-marche",
     "name": "Furano Marche 富良野市集",
     "nameJa": "フラノマルシェ",
@@ -403,6 +628,21 @@
     "source": "curated"
   },
   {
+    "id": "curated/asahikawa-santoka",
+    "name": "らーめん山頭火 旭川本店",
+    "nameJa": "らーめん山頭火 旭川本店",
+    "category": "restaurant",
+    "lat": 43.7634,
+    "lon": 142.3589,
+    "area": "旭川車站前",
+    "badge": "豚骨鹽味拉麵總本店",
+    "recommendedDish": "特選豚頰肉鹽味拉麵（とろ肉塩らーめん）",
+    "priceRange": "¥1,000–¥1,600",
+    "note": "紅遍全球的旭川拉麵創始本店，濃白豚骨鹽味湯底配梅干極具標誌性。",
+    "hours": "11:00-21:30",
+    "source": "curated"
+  },
+  {
     "id": "curated/asahikawa-aeon-mall",
     "name": "AEON MALL 旭川站前",
     "nameJa": "イオンモール旭川駅前",
@@ -452,6 +692,21 @@
     "badge": "森林雪見露天湯",
     "note": "被白雪森林包圍的開揚露天風呂，夜晚仲有機會睇到鹿群經過。",
     "hours": "12:00-23:00",
+    "source": "curated"
+  },
+  {
+    "id": "curated/tomamu-garaku",
+    "name": "Soup Curry GARAKU（Tomamu 分店）",
+    "nameJa": "スープカリー GARAKU トマム店",
+    "category": "restaurant",
+    "lat": 43.0652,
+    "lon": 142.6209,
+    "area": "星野 Tomamu",
+    "badge": "札幌名店進駐",
+    "recommendedDish": "和風高湯嫩雞腿湯咖哩、炙燒豚肉湯咖哩",
+    "priceRange": "¥1,600–¥2,500",
+    "note": "札幌超人氣湯咖哩名店分店，融入和風鰹魚高湯，休息日暖胃首選。",
+    "hours": "11:30-21:30",
     "source": "curated"
   },
   {
@@ -512,6 +767,66 @@
     "priceRange": "¥1,600–¥2,500",
     "note": "距離八方巴士總站步行 3 分鐘，濃厚核桃沾醬配手打蕎麥麵係白馬招牌風味。",
     "hours": "11:30-14:30",
+    "source": "curated"
+  },
+  {
+    "id": "curated/hakuba-ramen-tottsuan",
+    "name": "Ramen Tottsuan（白馬拉麵）",
+    "nameJa": "らーめん とっつぁん",
+    "category": "restaurant",
+    "lat": 36.6989,
+    "lon": 137.8528,
+    "area": "白馬八方",
+    "badge": "白馬高評價小館",
+    "recommendedDish": "招牌豚骨醬油拉麵、炙燒叉燒飯",
+    "priceRange": "¥1,100–¥1,800",
+    "note": "溫馨日式小拉麵館，湯頭濃厚唔膩，夜晚滑完雪或休息日食極舒服。",
+    "hours": "11:30-14:30, 18:00-21:30",
+    "source": "curated"
+  },
+  {
+    "id": "curated/hakuba-wagyu-samurai",
+    "name": "Wagyu Samurai Hakuba",
+    "nameJa": "和牛サムライ 白馬",
+    "category": "restaurant",
+    "lat": 36.7005,
+    "lon": 137.8489,
+    "area": "白馬八方",
+    "badge": "和牛燒肉・壽喜燒",
+    "recommendedDish": "A5 黑毛和牛燒肉拼盤、和牛壽喜燒鍋",
+    "priceRange": "¥5,000–¥9,000",
+    "note": "八方巴士總站附近的人氣和牛專門店，肉質入口即溶。",
+    "hours": "17:00-22:00",
+    "source": "curated"
+  },
+  {
+    "id": "curated/hakuba-izakaya-koikoi",
+    "name": "居酒屋 こいこい（Izakaya Koikoi）",
+    "nameJa": "居酒屋 こいこい",
+    "category": "restaurant",
+    "lat": 36.6904,
+    "lon": 137.8432,
+    "area": "白馬 Echoland",
+    "badge": "Threads 推薦居酒屋",
+    "recommendedDish": "炭火串燒拼盤、信州三文魚刺身、炸雞塊",
+    "priceRange": "¥2,500–¥4,500",
+    "note": "白馬村內極高評分的地道居酒屋，氣氛熱鬧，仲有當地長野清酒。",
+    "hours": "18:00-23:00（週一休息）",
+    "source": "curated"
+  },
+  {
+    "id": "curated/hakuba-takahashiya",
+    "name": "高橋家（Takahashiya）",
+    "nameJa": "高橋家 白馬",
+    "category": "restaurant",
+    "lat": 36.6665,
+    "lon": 137.8404,
+    "area": "白馬神城・五龍",
+    "badge": "前料理國手主理",
+    "recommendedDish": "信州味噌豬排定食、手打蕎麥天婦羅",
+    "priceRange": "¥1,500–¥2,800",
+    "note": "五龍附近極受雪友推薦的定食小店，老闆曾為料理國手，水準極穩。",
+    "hours": "11:30-14:30, 17:30-21:00",
     "source": "curated"
   },
   {
@@ -647,6 +962,21 @@
     "source": "curated"
   },
   {
+    "id": "curated/shiga-soba-tama",
+    "name": "手打蕎麥 やりや（渋溫泉街）",
+    "nameJa": "そば処 やりや",
+    "category": "restaurant",
+    "lat": 36.7359,
+    "lon": 138.4325,
+    "area": "渋溫泉",
+    "badge": "溫泉街人氣蕎麥",
+    "recommendedDish": "信州天婦羅蕎麥麵、溫泉蛋山藥蕎麥",
+    "priceRange": "¥1,200–¥2,000",
+    "note": "行渋溫泉石板街必吃的地道手打蕎麥麵小店。",
+    "hours": "11:00-15:00",
+    "source": "curated"
+  },
+  {
     "id": "curated/yudanaka-aeon",
     "name": "AEON 中野店（志賀山腳大型超市）",
     "nameJa": "イオン中野店",
@@ -673,6 +1003,21 @@
     "source": "curated"
   },
   {
+    "id": "curated/myoko-curry-manari",
+    "name": "Curry Shop Manari（赤倉溫泉街）",
+    "nameJa": "カレーショップ マナリ",
+    "category": "restaurant",
+    "lat": 36.8911,
+    "lon": 138.1782,
+    "area": "妙高赤倉溫泉街",
+    "badge": "赤倉必吃香料咖哩",
+    "recommendedDish": "自家調配香料雞肉咖哩、芝士烤咖哩",
+    "priceRange": "¥1,200–¥1,900",
+    "note": "赤倉溫泉主街上人氣極高的香料咖哩小店，暖身又開胃。",
+    "hours": "11:30-15:00, 17:30-21:00",
+    "source": "curated"
+  },
+  {
     "id": "curated/myoko-naena-falls",
     "name": "苗名瀑布（日本瀑布百選）",
     "nameJa": "苗名滝",
@@ -696,6 +1041,21 @@
     "badge": "關東絕景溪流大露天",
     "note": "天神平 Mt.T 駕車約 15 分鐘！日本數一數二的溪流雪見大露天風呂，接受日歸入浴。",
     "hours": "09:00-16:00",
+    "source": "curated"
+  },
+  {
+    "id": "curated/minakami-ikufuku-soba",
+    "name": "亞詩蘭・水上車站前餐廳街",
+    "nameJa": "育風堂精肉店",
+    "category": "restaurant",
+    "lat": 36.7745,
+    "lon": 138.9688,
+    "area": "水上溫泉街",
+    "badge": "當地肉舖直營餐廳",
+    "recommendedDish": "谷川岳黑毛和牛漢堡扒、自家製煙燻香腸",
+    "priceRange": "¥1,500–¥2,800",
+    "note": "水上町極有名的精肉店直營餐廳，群馬和牛與自家製火腿水準極高。",
+    "hours": "11:00-19:00（週三休息）",
     "source": "curated"
   },
   {
@@ -727,6 +1087,21 @@
     "source": "curated"
   },
   {
+    "id": "curated/zao-kamoen",
+    "name": "きくち食堂 / 藏王名物玉こんにゃく",
+    "nameJa": "音茶屋 蔵王温泉",
+    "category": "restaurant",
+    "lat": 38.1666,
+    "lon": 140.3991,
+    "area": "藏王溫泉街",
+    "badge": "溫泉街和風咖啡輕食",
+    "recommendedDish": "山形牛咖哩飯、抹茶拿鐵、熱紅酒",
+    "priceRange": "¥1,200–¥2,200",
+    "note": "藏王溫泉街上的文青咖啡小館，浸完共同浴場過來飲杯熱飲一流。",
+    "hours": "11:00-18:00",
+    "source": "curated"
+  },
+  {
     "id": "curated/zao-murasaki",
     "name": "Murasaki Sports 藏王溫泉店",
     "nameJa": "ムラサキスポーツ 蔵王温泉店",
@@ -753,6 +1128,21 @@
     "source": "curated"
   },
   {
+    "id": "curated/appi-richouen",
+    "name": "燒肉 季朝苑（安比高原）",
+    "nameJa": "焼肉レストラン 李朝苑",
+    "category": "restaurant",
+    "lat": 39.9991,
+    "lon": 140.9675,
+    "area": "安比高原",
+    "badge": "岩手前澤牛・盛岡冷麵",
+    "recommendedDish": "岩手前澤牛燒肉、正宗盛岡冷麵",
+    "priceRange": "¥3,500–¥6,500",
+    "note": "安比高原必吃岩手縣頂級和牛「前澤牛」與清爽盛岡冷麵。",
+    "hours": "17:30-21:30",
+    "source": "curated"
+  },
+  {
     "id": "curated/nekoma-inawashiro",
     "name": "豬苗代湖（長濱天鵝雪景）",
     "nameJa": "猪苗代湖 長浜",
@@ -763,6 +1153,21 @@
     "badge": "冬季白鳥飛來地",
     "note": "貓魔山駕車約 15 分鐘！冬天可近距離睇西伯利亞飛來的天鵝與磐梯山雪景。",
     "hours": "24小時",
+    "source": "curated"
+  },
+  {
+    "id": "curated/nekoma-kitakata-ramen",
+    "name": "喜多方拉麵 來夢（豬苗代店）",
+    "nameJa": "喜多方ラーメン 来夢 猪苗代店",
+    "category": "restaurant",
+    "lat": 37.5529,
+    "lon": 140.1045,
+    "area": "豬苗代町",
+    "badge": "福島名物喜多方拉麵",
+    "recommendedDish": "とろける叉燒醬油拉麵、半炒飯套餐",
+    "priceRange": "¥950–¥1,500",
+    "note": "福島必吃三大拉麵之一，平打粗捲麵配入口即化豬腩叉燒，平價又飽肚。",
+    "hours": "11:00-20:00",
     "source": "curated"
   }
 ]

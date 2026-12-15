@@ -11,7 +11,7 @@
   --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
 
   --cat-restaurant: #ea580c;
-  --cat-onsen: #e11d48;
+  --cat-onsen: #0d9488;
   --cat-viewspot: #059669;
   --cat-supermarket: #0284c7;
   --cat-sportshop: #7c3aed;
@@ -489,7 +489,12 @@ html, body {
 #map {
   width: 100%;
   height: 100%;
-  background: #e5e7eb;
+  background: #f1f5f9;
+}
+
+/* 柔化地圖底圖色彩，令圖標與路線更清晰簡潔 */
+.leaflet-tile-pane {
+  filter: grayscale(42%) brightness(1.05) contrast(0.92) saturate(0.75);
 }
 
 .map-floating-controls {

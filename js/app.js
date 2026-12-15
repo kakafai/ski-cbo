@@ -145,8 +145,9 @@
       .replace(/"/g, '&quot;');
   }
 
-  function googleMapsUrl(lat, lon) {
-    return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}&travelmode=driving`;
+  function googleMapsUrl(poi) {
+    const q = `${poi.nameJa || poi.name}${poi.area ? ' ' + poi.area : ''}`;
+    return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
   }
 
   function initMap() {
@@ -157,7 +158,7 @@
       zoomControl: true
     });
 
-    // 使用 OpenStreetMap 地圖圖磚（免 API Key）
+    // 使用 OpenStreetMap 地圖圖磚，搭配 CSS 柔和濾鏡呈現簡潔視覺
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; OpenStreetMap',
       maxZoom: 19
@@ -305,7 +306,7 @@
           <p>${poi.note ? esc(poi.note) : `${esc(poi.area || r.base)} · 距離雪場約 ${poi.distKm.toFixed(1)} km（車程約 ${poi.driveMin} 分鐘）`}</p>
           ${recHtml}
           <div class="poi-actions">
-            <a class="nav-btn gmap" href="${googleMapsUrl(poi.lat, poi.lon)}" target="_blank" rel="noopener">📍 Google 地圖導航</a>
+            <a class="nav-btn gmap" href="${googleMapsUrl(poi)}" target="_blank" rel="noopener">📍 Google 地圖</a>
           </div>
         </div>
       `;
@@ -388,7 +389,7 @@
               ${poi.area ? `<span>📍 ${esc(poi.area)}</span>` : ''}
             </div>
             <div class="poi-actions">
-              <a class="nav-btn gmap" href="${googleMapsUrl(poi.lat, poi.lon)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 Google 地圖導航</a>
+              <a class="nav-btn gmap" href="${googleMapsUrl(poi)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📍 Google 地圖</a>
             </div>
           </article>
         `;
