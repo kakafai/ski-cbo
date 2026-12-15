@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="滑雪休息官" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>滑雪休息官 — Ski CBO · 日本雪場休息日指南</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 頂部浮動搜尋與篩選列 (Platinumaps 風格) -->
+    <header class="top-bar">
+      <div class="top-row">
+        <div class="brand">
+          <span class="brand-badge">☕</span>
+          <div class="brand-text">
+            <h1>滑雪休息官</h1>
+            <span class="brand-sub">日本雪場休息日指南</span>
+          </div>
+        </div>
+
+        <button id="resortPickerBtn" class="resort-btn" type="button" aria-label="選擇滑雪場">
+          <span class="resort-btn-pin">⛷️</span>
+          <span id="resortPickerLabel" class="resort-btn-name">二世古 Niseko United</span>
+          <span class="resort-btn-base" id="resortPickerBase">俱知安周邊</span>
+          <span class="resort-btn-arrow">▾</span>
+        </button>
+
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" type="search" placeholder="搜尋餐廳、溫泉、景點、超市、雪具店…" autocomplete="off" />
+          <button id="clearSearchBtn" class="clear-btn" type="button" title="清除搜尋" hidden>✕</button>
+        </div>
+
+        <div class="radius-seg" role="group" aria-label="車程範圍">
+          <button class="radius-btn" data-km="12" type="button">15 分鐘內</button>
+          <button class="radius-btn active" data-km="22" type="button">30 分鐘內</button>
+        </div>
+      </div>
+
+      <div class="category-row" id="categoryRow" role="tablist" aria-label="分類篩選">
+        <button class="cat-pill active" data-cat="all" type="button">
+          <span class="cat-dot all"></span>全部 <span class="cat-cnt" id="cnt-all">0</span>
+        </button>
+        <button class="cat-pill" data-cat="restaurant" type="button">
+          <span class="cat-icon">🍜</span>餐廳 <span class="cat-cnt" id="cnt-restaurant">0</span>
+        </button>
+        <button class="cat-pill" data-cat="onsen" type="button">
+          <span class="cat-icon">♨️</span>溫泉 <span class="cat-cnt" id="cnt-onsen">0</span>
+        </button>
+        <button class="cat-pill" data-cat="viewspot" type="button">
+          <span class="cat-icon">📸</span>觀光景點 <span class="cat-cnt" id="cnt-viewspot">0</span>
+        </button>
+        <button class="cat-pill" data-cat="supermarket" type="button">
+          <span class="cat-icon">🛒</span>超級市場 <span class="cat-cnt" id="cnt-supermarket">0</span>
+        </button>
+        <button class="cat-pill" data-cat="sportshop" type="button">
+          <span class="cat-icon">🎿</span>運動用品店 <span class="cat-cnt" id="cnt-sportshop">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 主內容區：左側列表（手機為底部抽屜） + 全版地圖 -->
+    <main class="workspace">
+      <aside id="listPanel" class="list-panel">
+        <div class="sheet-handle" id="sheetHandle" title="展開或收起列表">
+          <span class="handle-bar"></span>
+        </div>
+        <div class="panel-header">
+          <div>
+            <h2 id="panelTitle">二世古周邊推薦</h2>
+            <p id="panelSub" class="panel-sub">車程 30 分鐘內（含俱知安町）</p>
+          </div>
+          <label class="curated-toggle">
+            <input type="checkbox" id="curatedOnlyToggle" />
+            <span>只看精選</span>
+          </label>
+        </div>
+        <div id="poiList" class="poi-list">
+          <div class="loading-state">正在載入周邊推薦地點…</div>
+        </div>
+      </aside>
+
+      <section class="map-wrap">
+        <div id="map"></div>
+        <div class="map-floating-controls">
+          <button id="locateBtn" class="map-ctrl-btn" type="button" title="定位我的位置">📍 我的位置</button>
+          <button id="resetViewBtn" class="map-ctrl-btn" type="button" title="回到雪場範圍">🎯 回到雪場</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 雪場選擇 Modal -->
+  <div id="resortModal" class="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">選擇日本滑雪場</h3>
+          <p class="modal-sub">自動顯示該雪場及周邊城鎮車程 30 分鐘內好去處</p>
+        </div>
+        <button id="closeModalBtn" class="close-modal-btn" type="button" aria-label="關閉">✕</button>
+      </div>
+      <div class="modal-search-wrap">
+        <input id="resortSearchInput" type="search" placeholder="搜尋雪場名稱或地區（如：二世古、俱知安、白馬、富良野…）" />
+      </div>
+      <div id="resortGroups" class="resort-groups"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./js/resorts.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

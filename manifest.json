@@ -1,0 +1,16 @@
+{
+  "name": "滑雪休息官 Ski CBO",
+  "short_name": "滑雪休息官",
+  "description": "日本滑雪場休息日推薦指南：餐廳、溫泉、觀光景點、超級市場、運動用品店",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
